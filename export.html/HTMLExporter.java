@@ -3,17 +3,7 @@ package es.ua.dlsi.prog3.p5.export.html;
 import es.ua.dlsi.prog3.p5.export.IExporter;
 import es.ua.dlsi.prog3.p5.model.*;
 
-/**
- * It exports the document elements to HTML format
- * @author David Rizo - drizo@dlsi.ua.es
- * @created 25/10/22
- */
 public class HTMLExporter implements IExporter {
-    /**
-     * It generates the opening tag in HTML format
-     * @param tag Element tag
-     * @return Tag surrounded by angle brackets
-     */
     private String createOpenTag(String tag) {
         StringBuilder stringBuilder = new StringBuilder();
         stringBuilder.append('<');
@@ -22,11 +12,6 @@ public class HTMLExporter implements IExporter {
         return stringBuilder.toString();
     }
 
-    /**
-     * It generates the closing tag in HTML format
-     * @param tag Element tag
-     * @return Tag surrounded by angle brackets and a slash
-     */
     private String createEndTag(String tag) {
         StringBuilder stringBuilder = new StringBuilder();
         stringBuilder.append("</");
@@ -34,12 +19,6 @@ public class HTMLExporter implements IExporter {
         stringBuilder.append('>');
         return stringBuilder.toString();
     }
-    /**
-     * It creates the opening and closing tags and embeds inside the content
-     * @param tag HTML tag
-     * @param content HTML element content
-     * @return HTML compliant element
-     */
     private String createElement(String tag, String content) {
         StringBuilder stringBuilder = new StringBuilder();
         stringBuilder.append(createOpenTag(tag));
@@ -171,15 +150,5 @@ public class HTMLExporter implements IExporter {
         return createElement("blockquote", quote.exportConcatenatedContents(this, null));
     }
 
-
 }
-
-
-
-
-
-
-
-
-
 

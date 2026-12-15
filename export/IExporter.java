@@ -2,11 +2,6 @@ package es.ua.dlsi.prog3.p5.export;
 
 import es.ua.dlsi.prog3.p5.model.*;
 
-/**
- * This is the base class of any document exporter in any format
- * @author David Rizo - drizo@dlsi.ua.es
- * @created 24/10/22
- */
 public interface IExporter {
 	
     String export(BoldTextDecorator boldTextDecorator);

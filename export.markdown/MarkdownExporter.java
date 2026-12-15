@@ -3,11 +3,6 @@ package es.ua.dlsi.prog3.p5.export.markdown;
 import es.ua.dlsi.prog3.p5.export.IExporter;
 import es.ua.dlsi.prog3.p5.model.*;
 
-/**
- * It exports the document elements to markdown format 
- * @author David Rizo - drizo@dlsi.ua.es
- * @created 25/10/22
- */
 public class MarkdownExporter implements IExporter {
     @Override
     public String export(BoldTextDecorator boldTextDecorator) {

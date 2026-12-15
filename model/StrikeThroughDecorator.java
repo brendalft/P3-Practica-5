@@ -6,23 +6,11 @@ package es.ua.dlsi.prog3.p5.model;
 
 import es.ua.dlsi.prog3.p5.export.IExporter;
 
-/**
- * It adds a strike through to the text
- */
 public class StrikeThroughDecorator extends AbstractTextDecorator {
-    /**
-     * Constructor
-     *
-     * @param text Text contents
-     */
     public StrikeThroughDecorator(IText text) {
         super(text);
     }
 
-    /**
-     * Exports the text with strike through
-     * @return String in the output format
-     */
     @Override
     public String export(IExporter exporter) {
         return exporter.export(this);
