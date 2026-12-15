@@ -131,22 +131,18 @@ public class HTMLExporter implements IExporter {
         return abstractTextContent.getText();
     }
 
-    // MODIFICADO: los 3 metodos siguientes son NUEVOS (exportacion de las clases nuevas a HTML)
-    // NUEVO (Tarea 1): <br>
     @Override
-    public String export(BreakLine breakLine) {
+    public String export(BreakLine breakLine) {   // ← CAMBIO: MÉTODO NUEVO
         return "<br>";
     }
 
-    // NUEVO (Tarea 2): <del>texto</del>
     @Override
-    public String export(StrikeThroughDecorator strikeThroughDecorator) {
+    public String export(StrikeThroughDecorator strikeThroughDecorator) {   // ← CAMBIO: MÉTODO NUEVO
         return createElement("del", strikeThroughDecorator.getDecoratedElement().export(this));
     }
 
-    // NUEVO (Tarea 3): igual que el parrafo pero con <blockquote> en vez de <p>
     @Override
-    public String export(Quote quote) {
+    public String export(Quote quote) {   // ← CAMBIO: MÉTODO NUEVO
         return createElement("blockquote", quote.exportConcatenatedContents(this, null));
     }
 

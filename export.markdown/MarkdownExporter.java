@@ -126,16 +126,13 @@ public class MarkdownExporter implements IExporter {
         return abstractTextContent.getText();
     }
 
-    // MODIFICADO: los 3 metodos siguientes son NUEVOS (exportacion de las clases nuevas a Markdown)
-    // NUEVO (Tarea 1): doble salto de linea
     @Override
-    public String export(BreakLine breakLine) {
+    public String export(BreakLine breakLine) {   // ← CAMBIO: MÉTODO NUEVO
         return "\n\n";
     }
 
-    // NUEVO (Tarea 2): ~~texto~~
     @Override
-    public String export(StrikeThroughDecorator strikeThroughDecorator) {
+    public String export(StrikeThroughDecorator strikeThroughDecorator) {   // ← CAMBIO: MÉTODO NUEVO
         StringBuilder stringBuilder = new StringBuilder();
         stringBuilder.append("~~");
         stringBuilder.append(strikeThroughDecorator.getDecoratedElement().export(this));
@@ -143,9 +140,8 @@ public class MarkdownExporter implements IExporter {
         return stringBuilder.toString();
     }
 
-    // NUEVO (Tarea 3): contenido prefijado con '>'
     @Override
-    public String export(Quote quote) {
+    public String export(Quote quote) {   // ← CAMBIO: MÉTODO NUEVO
         StringBuilder stringBuilder = new StringBuilder();
         stringBuilder.append('>');
         stringBuilder.append(quote.exportConcatenatedContents(this, null));

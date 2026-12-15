@@ -1,12 +1,8 @@
 package es.ua.dlsi.prog3.p5.model;
 
-// ===== NUEVO (Tarea 1): clase BreakLine nueva =====
-// IMark -> se comporta como bloque sin contenido (igual que HorizontalRule)
-// IParagraphContent -> ademas se puede meter dentro de un Paragraph (inline)
-
 import es.ua.dlsi.prog3.p5.export.IExporter;
 
-public class BreakLine implements IMark, IParagraphContent {
+public class BreakLine implements IMark, IParagraphContent {   // ← CAMBIO: ARCHIVO NUEVO: lo creas entero
     @Override
     public String export(IExporter exporter) {
         return exporter.export(this);

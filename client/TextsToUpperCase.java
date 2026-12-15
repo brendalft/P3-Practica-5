@@ -12,8 +12,7 @@ public class TextsToUpperCase {
         }
     }
     ITextCaseModifier createTextModifier() {
-    	// MODIFICADO (Tarea 4): antes 'return null'. Ahora devuelve una CLASE ANONIMA que pasa el texto a mayusculas
-    	return new ITextCaseModifier() {
+    	return new ITextCaseModifier() {   // ← CAMBIO: antes "return null;" → ahora "return new ITextCaseModifier() {...}" (clase anónima que pasa a mayúsculas, 6 líneas)
             @Override
             public String changeCase(String text) {
                 return text.toUpperCase();

@@ -1,14 +1,10 @@
 package es.ua.dlsi.prog3.p5.model;
 
-// ===== NUEVO (Tarea 3): clase Quote nueva =====
-// Hereda de Paragraph (herencia de implementacion): NO lo decora, solo se exporta distinto.
-// Por eso sobrescribe export() y llama a exporter.export(Quote) (metodo nuevo en IExporter).
-
 import es.ua.dlsi.prog3.p5.export.IExporter;
 
 import java.util.List;
 
-public class Quote extends Paragraph {
+public class Quote extends Paragraph {   // ← CAMBIO: ARCHIVO NUEVO: lo creas entero
     public Quote(List<IParagraphContent> paragraphContentList) {
         super(paragraphContentList);
     }

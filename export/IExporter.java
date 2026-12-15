@@ -30,11 +30,10 @@ public interface IExporter {
 
     String export(AbstractTextContent abstractTextContent);
 
-    // MODIFICADO: 3 metodos nuevos, uno por cada clase nueva (obliga a implementarlos en HTMLExporter y MarkdownExporter)
-    String export(BreakLine breakLine); // NUEVO (Tarea 1)
+    String export(BreakLine breakLine);   // ← CAMBIO: MÉTODO NUEVO
 
-    String export(StrikeThroughDecorator strikeThroughDecorator); // NUEVO (Tarea 2)
+    String export(StrikeThroughDecorator strikeThroughDecorator);   // ← CAMBIO: MÉTODO NUEVO
 
-    String export(Quote quote); // NUEVO (Tarea 3)
+    String export(Quote quote);   // ← CAMBIO: MÉTODO NUEVO
 
 }

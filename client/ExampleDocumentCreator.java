@@ -2,15 +2,13 @@ package es.ua.dlsi.prog3.p5.client;
 
 import es.ua.dlsi.prog3.p5.model.*;
 
-import java.util.ArrayList; // MODIFICADO (Tarea 5): import nuevo (para la lista de items)
-import java.util.List; // MODIFICADO (Tarea 5): import nuevo
+import java.util.ArrayList;
+import java.util.List;
 
 public class ExampleDocumentCreator  {
     public Document createExample() {
         Document document = new Document();
-        // MODIFICADO (Tarea 5): antes solo habia un //TO-DO. Ahora se construye el documento de example_document.md/.html
-        // Heading lanza EditorException (checked) -> se relanza como RuntimeException (no deberia pasar nunca)
-        try {
+        try {   // ← CAMBIO: antes solo había "//TO-DO" → ahora se construye el documento dentro de un try (Heading lanza EditorException)
             document.add(new Heading("Heading", 1));
             document.add(new Paragraph(new Text("Some text to introduce the article")));
             document.add(new Quote(new Text("Something someone said:"),
@@ -31,7 +29,7 @@ public class ExampleDocumentCreator  {
             document.add(new CodeBlock("class PROG3 {}", "java"));
             document.add(new HorizontalRule());
             document.add(new Paragraph(new Image("https://web.ua.es/secciones-ua/images/layout/logo-ua.jpg", "UA logo")));
-        } catch (EditorException e) {
+        } catch (EditorException e) {   // ← CAMBIO: LÍNEA NUEVA: relanzar como RuntimeException (no debería ocurrir nunca)
             throw new RuntimeException(e);
         }
         return document;

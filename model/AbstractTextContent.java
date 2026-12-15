@@ -1,9 +1,9 @@
 package es.ua.dlsi.prog3.p5.model;
 
-import es.ua.dlsi.prog3.p5.modifiers.ITextCaseModifiable; // MODIFICADO (Tarea 4): import nuevo
-import es.ua.dlsi.prog3.p5.modifiers.ITextCaseModifier; // MODIFICADO (Tarea 4): import nuevo
+import es.ua.dlsi.prog3.p5.modifiers.ITextCaseModifiable;
+import es.ua.dlsi.prog3.p5.modifiers.ITextCaseModifier;
 
-public abstract class AbstractTextContent implements ITextCaseModifiable { // MODIFICADO (Tarea 4): ahora implementa ITextCaseModifiable
+public abstract class AbstractTextContent implements ITextCaseModifiable {   // ← CAMBIO: antes "AbstractTextContent" → ahora "AbstractTextContent implements ITextCaseModifiable"
     protected String text;
 
     protected AbstractTextContent(String text) {
@@ -14,9 +14,8 @@ public abstract class AbstractTextContent implements ITextCaseModifiable { // MO
         return text;
     }
 
-    // MODIFICADO (Tarea 4): metodo nuevo. Se implementa aqui (y no en Text, InlineCode...) para no repetir codigo
     @Override
-    public void changeCase(ITextCaseModifier modifier) {
+    public void changeCase(ITextCaseModifier modifier) {   // ← CAMBIO: MÉTODO NUEVO (3 líneas con el código)
         this.text = modifier.changeCase(this.text);
     }
 
